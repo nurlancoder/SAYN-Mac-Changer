@@ -4,9 +4,6 @@
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Platform](https://img.shields.io/badge/platform-Linux-lightgrey.svg)
 
-<p align="center">
-  <img src="https://github.com/nurlancoder/SAYN-Mac-Changer/blob/main/assets/sayn-banner.png?raw=true" alt="SAYN MAC Changer Banner">
-</p>
 
 A professional MAC address changing utility with scheduled rotation capabilities, designed for security professionals and privacy-conscious users.
 
