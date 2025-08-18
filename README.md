@@ -26,9 +26,6 @@ git clone https://github.com/nurlancoder/SAYN-Mac-Changer.git
 # Navigate to project directory
 cd SAYN-Mac-Changer
 
-# Install requirements (if any)
-sudo pip install -r requirements.txt  # Only if you add dependencies later
-
 # Make the script executable
 chmod +x mac_changer.py
 
@@ -43,18 +40,13 @@ Option	Description	Example
 -M or --mac	MAC address (or 'r' for random)	00:11:22:33:44:55 or r
 -T or --time	Change interval (h/m/s)	30m, 1h, 10s
 📋 Examples
-Basic Usage
-bash
-# Change to random MAC once
-sudo python3 mac_changer.py -I wlan0 -M r
 Scheduled Rotation
 bash
-# Change MAC every 15 minutes
-sudo python3 mac_changer.py -I eth0 -M r -T 15m
+# Change MAC every 10 second
+sudo python3 mac_changer.py -I eth0 -M r -T 10s
 Specific MAC Address
 bash
-# Set specific MAC address
-sudo python3 mac_changer.py -I wlan0 -M 00:11:22:33:44:55
+
 Interactive Mode
 bash
 # Run without arguments for interactive prompts
