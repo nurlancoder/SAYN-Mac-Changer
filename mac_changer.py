@@ -19,9 +19,9 @@ print("""
 ██║╚██╔╝██║██╔══██║██║         ██║     ██╔══██║██╔══██║██║╚██╗██║██║   ██║██╔══╝  ██╔══██╗
 ██║ ╚═╝ ██║██║  ██║╚██████╗    ╚██████╗██║  ██║██║  ██║██║ ╚████║╚██████╔╝███████╗██║  ██║
 ╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝     ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝
-                                                                      ~ Powered by Məmmədli Nurlan
-                                                                      Email: nurlanmammadli2@gmail.com
-                                                                      LinkedIn: https://www.linkedin.com/in/nurlan-məmmədli-b6a55b308/
+                                                            ~ Powered by Məmmədli Nurlan
+                                                             Email: nurlanmammadli2@gmail.com
+                                                            LinkedIn: https://www.linkedin.com/in/nurlan-məmmədli-b6a55b308/
 """)
 
 def get_arguments():
