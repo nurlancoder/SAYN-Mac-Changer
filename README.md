@@ -5,108 +5,103 @@
 ![Platform](https://img.shields.io/badge/platform-Linux-lightgrey.svg)
 ![Maintenance](https://img.shields.io/badge/Maintained%3F-Yes-brightgreen.svg)
 
-A professional MAC address changing utility with scheduled rotation capabilities, designed for security professionals and privacy-conscious users.
+Peşəkar MAC ünvanı dəyişdirici (changer) — təhlükəsizlik mütəxəssisləri və məxfilik həvəskarları üçün hazırlanmışdır. Avtomatik rotasiya, vendor spoofing, backup/restore və logging funksiyaları ilə təchiz olunmuşdur.
 
-## ✨ Features
+✨ Xüsusiyyətlər
+🎲 Random MAC generation – Təsadüfi və etibarlı MAC ünvanları yaradır
+🏭 Vendor Spoofing – Apple, Samsung, Dell, HP, Cisco, Intel, Microsoft, Google kimi vendorlara aid MAC ünvanı təqlid edir
+📝 Backup & Restore – Orijinal MAC ünvanınızı yadda saxlayır və bərpa edə bilir
+🔄 Scheduled rotation – Müəyyən intervalla (10s, 5m, 1h və s.) avtomatik MAC dəyişmə
+📊 Logging – Bütün dəyişiklikləri .json log faylında saxlayır (son 100 əməliyyat)
+🕵️ Auto-detection – Ən uyğun şəbəkə interfeysini avtomatik seçir
+🎛️ Interactive Mode – İstifadəçi dostu seçim menyusu ilə işləyə bilir
+📡 Connectivity Test – MAC dəyişikliyindən sonra şəbəkə bağlantısını yoxlayır
+📋 Status Monitor – İnterfeysin mövcud və orijinal MAC ünvanlarını, logları göstərir
+⚡ Fail-Safe – Bütün metodlar (ifconfig, ip, macchanger) sınaqdan keçirilir
 
-- 🎲 **Random MAC generation** - Generate valid random MAC addresses instantly
-- ⏱️ **Scheduled rotation** - Automatically change MAC at specified intervals
-- 🔍 **Comprehensive validation** - Strict validation for all inputs (MAC format, interface, time)
-- 📊 **Visual feedback** - Color-coded status messages (success/warning/error)
-- 🛡️ **Network anonymity** - Enhance your privacy and bypass restrictions
-- 🔄 **Auto-recovery** - Attempts to restore network connection after changes
-- 📝 **Activity logging** - Verbose output of all operations
 
-## 📦 Installation
-
-```bash
-# Clone the repository
+📦 Installation
+Clone the repository
 git clone https://github.com/nurlancoder/SAYN-Mac-Changer.git
 
-# Navigate to project directory
+Go to the project folder
 cd SAYN-Mac-Changer
 
-# Make the script executable
+Make the script executable
 chmod +x mac_changer.py
 
 🚀 Usage
 Basic command structure:
-
-bash
 sudo python3 mac_changer.py [options]
-🔧 Options
+
+🔧 Parameters
 Option	Description	Example
--I or --interface	Network interface to modify	eth0, wlan0
--M or --mac	MAC address (or 'r' for random)	00:11:22:33:44:55 or r
--T or --time	Change interval (h/m/s)	30m, 1h, 10s
-📋 Examples
-Scheduled Rotation
-bash
-# Change MAC every 10 second
+-I / --interface	Interface whose MAC address will be changed	eth0, wlan0
+-M / --mac	MAC address (or r for random, vendor name)	00:11:22:33:44:55, r, apple
+-T / --time	Change intervals (h/m/s)	10s, 30m, 1h
+-R / --restore	Restores the original MAC address	-
+-L / --list	Shows available interfaces	-
+-S / --status	Displays current status and logs	-
+-V / --verbose	Enables verbose output (logging)	-
+📋 Usage Examples
+
+🔄 Periodic change (every 10 seconds)
 sudo python3 mac_changer.py -I eth0 -M r -T 10s
-Specific MAC Address
-bash
 
-Interactive Mode
-bash
-# Run without arguments for interactive prompts
+🏭 Vendor MAC spoofing (Apple)
+sudo python3 mac_changer.py -I wlan0 -M apple
+
+♻ Restore original MAC
+sudo python3 mac_changer.py -R
+
+📡 Show status
+sudo python3 mac_changer.py -S
+
+🎛️ Interactive mode
 sudo python3 mac_changer.py
+
 📌 Requirements
-🐧 Linux operating system (Kali, Ubuntu, etc.)
-
+🐧 Linux OS (Kali, Ubuntu, etc.)
 🐍 Python 3.6+
-
 🔒 Root privileges (sudo)
-
-ifconfig utility (usually pre-installed)
-
-net-tools package (if ifconfig is missing)
+ifconfig and ip utilities (net-tools, iproute2)
+(Optional) macchanger tool
 
 🧩 Project Structure
-text
 SAYN-Mac-Changer/
-├── assets/                  # Graphics and icons
 ├── mac_changer.py           # Main script
 ├── README.md                # Documentation
 ├── LICENSE                  # MIT License
-└── requirements.txt         # Python dependencies (if added later)
+└── assets/                  # Graphics and icons
+
 🛠️ Troubleshooting
-Error: "Interface not found"
+❌ "Interface not found"
+Check the interface name with ifconfig or ip a
 
-Verify interface name with ifconfig or ip a
+❌ "Permission denied"
+Run the script with sudo:
+sudo python3 mac_changer.py ...
 
-Check for typos in interface name
 
-Error: "Permission denied"
+❌ "ifconfig: command not found"
+Install net-tools package:
 
-Ensure you're running with sudo
-
-sudo python3 mac_changer.py [options]
-
-Error: "ifconfig: command not found"
-
-Install net-tools: sudo apt install net-tools
+sudo apt install net-tools
 
 🤝 Contributing
-We welcome contributions! Please follow these steps:
-
-Fork the project
-
-Create your feature branch (git checkout -b feature/AmazingFeature)
-
-Commit your changes (git commit -m 'Add some amazing feature')
-
-Push to the branch (git push origin feature/AmazingFeature)
-
+Fork the repo
+Create a new branch (git checkout -b feature/awesome-feature)
+Commit your changes (git commit -m 'Added awesome feature')
+Push the branch (git push origin feature/awesome-feature)
 Open a Pull Request
 
 📜 License
 Distributed under the MIT License. See LICENSE for more information.
 
 📬 Contact
-Nurlan Mammadli
-✉️ nurlanmammadli2@gmail.com
-🔗 LinkedIn Profile
-🐱 GitHub Profile
+👨‍💻 Nurlan Məmmədli
+📧 nurlanmammadli2@gmail.com
+🔗 LinkedIn
+🐱 GitHub
 
-<div align="center"> <sub>Built with ❤︎ by Nurlan Mammadli</sub> </div> ```
+<div align="center"> <sub>❤ SAYN MAC Changer — A powerful tool for privacy and security</sub> </div>
