@@ -25,10 +25,10 @@ git clone https://github.com/nurlancoder/SAYN-Mac-Changer.git
 cd SAYN-Mac-Changer
 
 # Make the script executable
-chmod +x sayn_mac_changer.py
+chmod +x mac_changer.py
 
 🚀 Usage
-sudo python3 sayn_mac_changer.py [options]
+sudo python3 mac_changer.py [options]
 
 🔧 Options
 Option	Description	Example
@@ -39,15 +39,15 @@ Option	Description	Example
 Basic Usage
 bash
 # Change to random MAC once
-sudo python3 sayn_mac_changer.py -I wlan0 -M r
+sudo python3 mac_changer.py -I wlan0 -M r
 Scheduled Rotation
 bash
 # Change MAC every 15 minutes
-sudo python3 sayn_mac_changer.py -I eth0 -M r -T 15m
+sudo python3 mac_changer.py -I eth0 -M r -T 15m
 Specific MAC Address
 bash
 # Set specific MAC address
-sudo python3 sayn_mac_changer.py -I wlan0 -M 00:11:22:33:44:55
+sudo python3 mac_changer.py -I wlan0 -M 00:11:22:33:44:55
 📌 Requirements
 🐧 Linux operating system
 
@@ -61,7 +61,7 @@ ifconfig utility
 text
 SAYN-Mac-Changer/
 ├── assets/                  # Graphics and icons
-├── sayn_mac_changer.py      # Main script
+├── mac_changer.py      # Main script
 ├── README.md                # This documentation
 └── LICENSE                  # MIT License file
 🤝 Contributing
