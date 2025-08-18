@@ -117,5 +117,4 @@ Nurlan Mammadli
 🔗 LinkedIn Profile
 🐱 GitHub Profile
 
-<div align="center"> <sub>Built with ❤︎ by Nurlan Mammadli and contributors</sub> </div> ```
-Key improvements made:
+<div align="center"> <sub>Built with ❤︎ by Nurlan Mammadli</sub> </div> ```
