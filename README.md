@@ -1,107 +1,79 @@
-# 🔀 SAYN MAC Changer 
+# SAYN MAC Changer
 
-![Python](https://img.shields.io/badge/python-3.6+-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Platform](https://img.shields.io/badge/platform-Linux-lightgrey.svg)
-![Maintenance](https://img.shields.io/badge/Maintained%3F-Yes-brightgreen.svg)
+A command-line tool for Linux that changes the MAC address of a network interface. It can generate random or vendor-style addresses, rotate them on a schedule and restore the original.
 
-Peşəkar MAC ünvanı dəyişdirici (changer) — təhlükəsizlik mütəxəssisləri və məxfilik həvəskarları üçün hazırlanmışdır. Avtomatik rotasiya, vendor spoofing, backup/restore və logging funksiyaları ilə təchiz olunmuşdur.
+## Features
 
-✨ Xüsusiyyətlər
-🎲 Random MAC generation – Təsadüfi və etibarlı MAC ünvanları yaradır
-🏭 Vendor Spoofing – Apple, Samsung, Dell, HP, Cisco, Intel, Microsoft, Google kimi vendorlara aid MAC ünvanı təqlid edir
-📝 Backup & Restore – Orijinal MAC ünvanınızı yadda saxlayır və bərpa edə bilir
-🔄 Scheduled rotation – Müəyyən intervalla (10s, 5m, 1h və s.) avtomatik MAC dəyişmə
-📊 Logging – Bütün dəyişiklikləri .json log faylında saxlayır (son 100 əməliyyat)
-🕵️ Auto-detection – Ən uyğun şəbəkə interfeysini avtomatik seçir
-🎛️ Interactive Mode – İstifadəçi dostu seçim menyusu ilə işləyə bilir
-📡 Connectivity Test – MAC dəyişikliyindən sonra şəbəkə bağlantısını yoxlayır
-📋 Status Monitor – İnterfeysin mövcud və orijinal MAC ünvanlarını, logları göstərir
-⚡ Fail-Safe – Bütün metodlar (ifconfig, ip, macchanger) sınaqdan keçirilir
+- Random, vendor-style or fully custom MAC addresses
+- Vendor prefixes: Apple, Samsung, Dell, HP, Cisco, Intel, Microsoft, Google
+- Automatic rotation at a set interval
+- Backs up the original address before the first change, and can restore it
+- Tries several system tools in turn, including `macchanger` if it is installed
+- Detects a suitable interface when none is given
+- Checks connectivity after a change
+- Interactive menu when started without options
+- Keeps the last 100 changes in a JSON log
 
+## Requirements
 
-📦 Installation
-Clone the repository
+- Linux with root privileges
+- Python 3.6+ (standard library only)
+- `iproute2` or `net-tools`
+- `macchanger` (optional)
+
+## Getting started
+
+```bash
 git clone https://github.com/nurlancoder/SAYN-Mac-Changer.git
-
-Go to the project folder
 cd SAYN-Mac-Changer
+sudo python3 mac_changer.py
+```
 
-Make the script executable
-chmod +x mac_changer.py
+## Options
 
-🚀 Usage
-Basic command structure:
-sudo python3 mac_changer.py [options]
+| Option | Description | Example |
+|---|---|---|
+| `-I`, `--interface` | Interface to change | `eth0` |
+| `-M`, `--mac` | Exact address, `r` for random, or a vendor name | `00:11:22:33:44:55`, `r`, `apple` |
+| `-T`, `--time` | Rotation interval | `10s`, `30m`, `1h` |
+| `-R`, `--restore` | Restore the original address | |
+| `-L`, `--list` | List interfaces | |
+| `-S`, `--status` | Show current status and recent changes | |
+| `-V`, `--verbose` | Verbose output | |
 
-🔧 Parameters
-Option	Description	Example
--I / --interface	Interface whose MAC address will be changed	eth0, wlan0
--M / --mac	MAC address (or r for random, vendor name)	00:11:22:33:44:55, r, apple
--T / --time	Change intervals (h/m/s)	10s, 30m, 1h
--R / --restore	Restores the original MAC address	-
--L / --list	Shows available interfaces	-
--S / --status	Displays current status and logs	-
--V / --verbose	Enables verbose output (logging)	-
-📋 Usage Examples
+## Examples
 
-🔄 Periodic change (every 10 seconds)
+```bash
+# Random address, changed every 10 seconds
 sudo python3 mac_changer.py -I eth0 -M r -T 10s
 
-🏭 Vendor MAC spoofing (Apple)
+# Address with an Apple prefix
 sudo python3 mac_changer.py -I wlan0 -M apple
 
-♻ Restore original MAC
+# Restore the original address
 sudo python3 mac_changer.py -R
+```
 
-📡 Show status
-sudo python3 mac_changer.py -S
+## Files
 
-🎛️ Interactive mode
-sudo python3 mac_changer.py
+The original addresses are stored in `~/.sayn_mac_config.json` and the change log in `~/.sayn_mac_log.json`, in the home directory of the user running the script (root when using `sudo`, depending on its configuration).
 
-📌 Requirements
-🐧 Linux OS (Kali, Ubuntu, etc.)
-🐍 Python 3.6+
-🔒 Root privileges (sudo)
-ifconfig and ip utilities (net-tools, iproute2)
-(Optional) macchanger tool
+## Troubleshooting
 
-🧩 Project Structure
-SAYN-Mac-Changer/
-├── mac_changer.py           # Main script
-├── README.md                # Documentation
-├── LICENSE                  # MIT License
-└── assets/                  # Graphics and icons
+| Message | What to do |
+|---|---|
+| Interface not found | Check the name with `ip a` |
+| Permission denied | Run the script with `sudo` |
+| `ifconfig: command not found` | `sudo apt install net-tools` |
 
-🛠️ Troubleshooting
-❌ "Interface not found"
-Check the interface name with ifconfig or ip a
+## Responsible use
 
-❌ "Permission denied"
-Run the script with sudo:
-sudo python3 mac_changer.py ...
+Use this tool only on devices you own and on networks where changing your MAC address is allowed.
 
+## Author
 
-❌ "ifconfig: command not found"
-Install net-tools package:
+Nurlan Məmmədli: [GitHub](https://github.com/nurlancoder) · [LinkedIn](https://www.linkedin.com/in/nurlan-mammadli-b6a55b308/) · nurlanmammadli2@gmail.com
 
-sudo apt install net-tools
+## License
 
-🤝 Contributing
-Fork the repo
-Create a new branch (git checkout -b feature/awesome-feature)
-Commit your changes (git commit -m 'Added awesome feature')
-Push the branch (git push origin feature/awesome-feature)
-Open a Pull Request
-
-📜 License
-Distributed under the MIT License. See LICENSE for more information.
-
-📬 Contact
-👨‍💻 Nurlan Məmmədli
-📧 nurlanmammadli2@gmail.com
-🔗 LinkedIn
-🐱 GitHub
-
-<div align="center"> <sub>❤ SAYN MAC Changer — A powerful tool for privacy and security</sub> </div>
+MIT. See [LICENSE](LICENSE).
